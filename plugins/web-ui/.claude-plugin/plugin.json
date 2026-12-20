@@ -1,7 +1,7 @@
 {
   "name": "web-ui",
   "description": "Web UI skills: pick a text level and copy style when building UI, and rebuild pages from design images as responsive HTML + Tailwind",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "rifqyaliansyah"
   }

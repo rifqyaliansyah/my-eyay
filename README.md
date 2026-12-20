@@ -5,7 +5,7 @@ Claude Code plugins for building web apps.
 | Plugin | Skill | What it does | How to use |
 |---|---|---|---|
 | `web-ui` | `text-density` | Asks for a text level (minimal / medium / rich) and, on marketing pages, a copywriting style before writing UI; removes label-repeating helper text and AI clichés | Runs on its own when you build or change UI · `/web-ui:text-density` |
-| `web-ui` | `image-to-html` | Rebuilds a page from a design image as responsive HTML + Tailwind (CDN) + vanilla JS; anything it can't reproduce faithfully becomes a labelled placeholder | Attach an image and ask to build it · `/web-ui:image-to-html` |
+| `web-ui` | `image-to-html` | Rebuilds a page from design images as responsive HTML + Tailwind (CDN) + vanilla JS using measured values; anything it can't reproduce faithfully becomes a replaceable placeholder; optional GSAP animation and careful mode | Attach an image and ask to build it · `/web-ui:image-to-html` |
 | `workflow` | `feature-steps` | Builds a feature in tested stages across sessions, tracked in a temporary `_tasks/<feature>/` folder | `/workflow:feature-steps <feature>` to start; later just say "kerjakan tahap 2 login" |
 
 Every skill answers in the language you use when you call it.
@@ -33,15 +33,26 @@ It doesn't run when you're rebuilding a design from an image. The text there com
 
 ### image-to-html
 
-Output: `index.html` (Tailwind Play CDN) + `script.js`.
+Output: `index.html` (Tailwind Play CDN) + `script.js` + `assets/`.
 
+- **Measured, not guessed.** `scripts/measure.py` reads the image directly (Pillow + numpy, no browser) for exact colors, design width, section bands, text line positions, column widths and gaps, plus zoomed crops of small details. Values that aren't on Tailwind's scale are used as they are (`text-[46px]`), not rounded.
 - Text from the design is copied exactly.
-- Icons use Lucide. Simple decorations are built in CSS or SVG.
-- Photos, illustrations, detailed logos and complex decorations become labelled placeholders, such as "Ilustrasi 576×464". Nothing is imitated.
+- Icons use Lucide. Simple decorations and simple logo marks are built in CSS or SVG.
+- **Placeholders you replace by dropping in a file.** Photos, illustrations and complex decorations become `<img src="assets/…">`. Until the file exists, a labelled box shows, such as "Ilustrasi 576×464". Add the file and the real image appears. Nothing is imitated.
 - Content the image doesn't show (collapsed FAQ answers, other tabs) gets a visible marker instead of invented text.
-- Always responsive. If you only send a desktop image, it designs the mobile version itself.
+- Always responsive. If you only send a desktop image, it designs the mobile version itself. It also reads several images at once: desktop + mobile + interaction states, or several pages with a shared header and footer.
 - Interactive parts work: mobile menu, tabs, accordions, sliders, toggles, modals.
-- The report lists its guesses (font, design width, mobile layout, colors) and the placeholders to replace, so you know what to check by eye.
+- Before reporting, it checks a list of typical AI tells: line-height, button heights, thin borders, shadows, text shades, alignment and mobile overflow.
+- The report lists its guesses (with 2 alternative fonts when unsure), the asset files to add, and missing content. It ends with "Mau ditambah animasi? Halus / Sedang / Heboh / Tidak usah".
+
+**Careful mode (mode teliti)**: say "mode teliti" or "pixel perfect banget". It renders the page, puts it side by side with the design, flags the areas that differ, and fixes them over 1–2 rounds. It needs Playwright the first time (`pip install playwright && python -m playwright install chromium`) and takes a few minutes longer.
+
+**Animation (GSAP)**: pick a level after the page is built, or say "tambahin animasi". It shows a plan per section first and builds it after your OK.
+- **Halus**: fade-up on scroll.
+- **Sedang**: adds a word-by-word heading reveal and hover and accordion polish.
+- **Heboh**: adds a pinned section, parallax or count-up.
+- Heavy effects such as smooth scroll, 3D or SVG morphing are only used when you ask for them.
+- Reduced-motion users see no movement, and content stays visible if JS fails.
 
 **For the best results, send:**
 - a sharp screenshot or Figma export, not a phone photo, and tell it the design width (for example 1440px)
@@ -81,7 +92,7 @@ plugins/
 │   ├── .claude-plugin/plugin.json
 │   ├── skills/
 │   │   ├── text-density/{SKILL.md, references/examples.md}
-│   │   └── image-to-html/SKILL.md
+│   │   └── image-to-html/{SKILL.md, scripts/measure.py, scripts/compare.py, references/motion.md}
 │   └── evals/
 └── workflow/
     ├── .claude-plugin/plugin.json
