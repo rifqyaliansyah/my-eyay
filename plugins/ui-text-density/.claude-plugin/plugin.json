@@ -1,8 +1,0 @@
-{
-  "name": "ui-text-density",
-  "description": "Pick a text level (minimal / medium / rich) and copywriting style when building web UI; removes redundant helper text and AI clichés",
-  "version": "1.0.0",
-  "author": {
-    "name": "Your Name"
-  }
-}

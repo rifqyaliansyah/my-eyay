@@ -1,14 +1,14 @@
 {
   "name": "my-eyay",
-  "description": "Skills for building web apps with Claude Code: cleaner UI text and a staged, session-by-session way of working",
+  "description": "Skills for building web apps with Claude Code: web UI (text density, image to HTML) and a staged, session-by-session way of working",
   "owner": {
-    "name": "Your Name"
+    "name": "rifqyaliansyah"
   },
   "plugins": [
     {
-      "name": "ui-text-density",
-      "source": "./plugins/ui-text-density",
-      "description": "Pick a text level (minimal / medium / rich) and copywriting style when building web UI; removes redundant helper text and AI clichés"
+      "name": "web-ui",
+      "source": "./plugins/web-ui",
+      "description": "Web UI skills: pick a text level and copy style when building UI, and rebuild pages from design images as responsive HTML + Tailwind"
     },
     {
       "name": "workflow",

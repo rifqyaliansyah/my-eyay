@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pricing-dark-en
+expected_outcome: |
+  index.html + script.js reproducing the dark pricing section, working Monthly/Yearly toggle, complex blob decoration as placeholder or omitted honestly, responsive cards, English report listing guesses and placeholders.
+context:
+  scaffold_script: place-files.sh

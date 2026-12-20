@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: laundry-landing-id
+expected_outcome: |
+  index.html + script.js with Tailwind CDN reproducing the laundry landing page; illustration as a labelled placeholder; responsive with a working mobile menu and FAQ accordion; report lists guesses and placeholders in Indonesian.
+context:
+  scaffold_script: place-files.sh

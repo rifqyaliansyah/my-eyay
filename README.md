@@ -2,32 +2,56 @@
 
 Claude Code plugins for building web apps.
 
-| Plugin | What it does | Command |
-|---|---|---|
-| `ui-text-density` | Asks for a text level (minimal / medium / rich) and, on marketing pages, a copywriting style before writing UI; removes label-repeating helper text and AI clichés | runs on its own when you build or change UI · `/ui-text-density:ui-text-density` |
-| `workflow` | Builds a feature in tested stages across sessions, tracked in a temporary `_tasks/<feature>/` folder | `/workflow:feature-steps <feature>` to start; later just say "kerjakan tahap 2 login" |
+| Plugin | Skill | What it does | How to use |
+|---|---|---|---|
+| `web-ui` | `text-density` | Asks for a text level (minimal / medium / rich) and, on marketing pages, a copywriting style before writing UI; removes label-repeating helper text and AI clichés | Runs on its own when you build or change UI · `/web-ui:text-density` |
+| `web-ui` | `image-to-html` | Rebuilds a page from a design image as responsive HTML + Tailwind (CDN) + vanilla JS; anything it can't reproduce faithfully becomes a labelled placeholder | Attach an image and ask to build it · `/web-ui:image-to-html` |
+| `workflow` | `feature-steps` | Builds a feature in tested stages across sessions, tracked in a temporary `_tasks/<feature>/` folder | `/workflow:feature-steps <feature>` to start; later just say "kerjakan tahap 2 login" |
 
-Both answer in the language you use when you call them.
+Every skill answers in the language you use when you call it.
 
 ## Install
 
 ```bash
-claude plugin marketplace add <github-username>/<repo-name>
-claude plugin install ui-text-density@my-eyay
+claude plugin marketplace add rifqyaliansyah/my-eyay
+claude plugin install web-ui@my-eyay
 claude plugin install workflow@my-eyay
 ```
 
-Install either one alone if you only want that one. To try without installing, clone the repo and run `claude --plugin-dir ./plugins/<plugin-name>`.
+Install either plugin alone if you only want that one. To try one without installing, clone the repo and run `claude --plugin-dir ./plugins/<plugin-name>`.
 
-## ui-text-density
+## web-ui
 
+### text-density
 - **Minimal**: labels and titles only. Placeholders show formats, errors stay short.
 - **Medium**: adds helper text only where something could confuse.
-- **Rich**: explanations in most places, never repeating what is visible.
+- **Rich**: explanations in most places, never repeating what's visible.
 - **Styles** (marketing pages only): Professional & formal, Casual & friendly, Persuasive / sales, Short & punchy.
 - At every level: buttons say what happens, errors say how to fix them, no clichés, varied landing-page sections, no invented facts.
 
-## workflow — feature-steps
+It doesn't run when you're rebuilding a design from an image. The text there comes from the design.
+
+### image-to-html
+
+Output: `index.html` (Tailwind Play CDN) + `script.js`.
+
+- Text from the design is copied exactly.
+- Icons use Lucide. Simple decorations are built in CSS or SVG.
+- Photos, illustrations, detailed logos and complex decorations become labelled placeholders, such as "Ilustrasi 576×464". Nothing is imitated.
+- Content the image doesn't show (collapsed FAQ answers, other tabs) gets a visible marker instead of invented text.
+- Always responsive. If you only send a desktop image, it designs the mobile version itself.
+- Interactive parts work: mobile menu, tabs, accordions, sliders, toggles, modals.
+- The report lists its guesses (font, design width, mobile layout, colors) and the placeholders to replace, so you know what to check by eye.
+
+**For the best results, send:**
+- a sharp screenshot or Figma export, not a phone photo, and tell it the design width (for example 1440px)
+- a separate image for mobile and for each interaction state (open menu, hover, modal) if they must match exactly
+- the real assets (logo, photos, illustrations) as files
+- font names and color codes, if you know them
+
+The Tailwind Play CDN is meant for development. Switch to a Tailwind build before going live.
+
+## workflow: feature-steps
 
 ```
 _tasks/                  # temporary, added to .gitignore
@@ -37,21 +61,27 @@ _tasks/                  # temporary, added to .gitignore
     └── step2_done.md
 ```
 
-1. `/workflow:feature-steps login`: Claude reads the project, then asks which standard features to include, whether to research first, and whether to compare competitors. It writes `login.md` and waits for your approval.
-2. "kerjakan tahap 1 login": Claude reads the plan and all done files, does only that step, and reports what changed, how to test it step by step, and test data.
+1. `/workflow:feature-steps login`: Claude reads the project, then asks which standard features to include, whether to research first and whether to compare competitors. It writes `login.md` and waits for your approval.
+2. "kerjakan tahap 1 login": Claude reads the plan and all the done files, does only that step, and reports what changed, step-by-step test instructions and test data.
 3. You test. When you say it's OK, Claude writes `step1_done.md`. Start a new session for the next step.
 4. When every step is done, Claude gives a final summary with an end-to-end test and offers to delete the folder.
 
-Asking for a step whose earlier step has no done file makes Claude warn you and ask first.
+If you ask for a step whose earlier step has no done file, Claude warns you and asks before going on.
+
+## Using these skills in other AI tools
+
+The skill folders (`plugins/*/skills/<skill>/`) follow the open Agent Skills format (SKILL.md). Copy a whole skill folder into the other tool's skills directory, for example `.agents/skills/`, `.github/skills/` or `~/.codex/skills/`, depending on the tool. The plugin files (`.claude-plugin/…`) and `/plugin:skill` commands only work in Claude Code.
 
 ## Layout
 
 ```
 .claude-plugin/marketplace.json
 plugins/
-├── ui-text-density/
+├── web-ui/
 │   ├── .claude-plugin/plugin.json
-│   ├── skills/ui-text-density/{SKILL.md, references/examples.md}
+│   ├── skills/
+│   │   ├── text-density/{SKILL.md, references/examples.md}
+│   │   └── image-to-html/SKILL.md
 │   └── evals/
 └── workflow/
     ├── .claude-plugin/plugin.json
@@ -61,10 +91,10 @@ plugins/
 
 ## Testing
 
-Each plugin has test cases in `evals/`. They run with and without the plugin; these are real, billed model runs:
+Each plugin has test cases in `evals/`. Each case runs with and without the plugin. These are real model runs and are billed.
 
 ```bash
-claude plugin eval ./plugins/ui-text-density --allow-tools Write,Edit,Bash
+claude plugin eval ./plugins/web-ui --allow-tools Write,Edit,Bash --scaffold
 claude plugin eval ./plugins/workflow --allow-tools Write,Edit,Bash --scaffold
 ```
 

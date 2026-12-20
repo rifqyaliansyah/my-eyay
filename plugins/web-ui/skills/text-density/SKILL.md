@@ -1,6 +1,6 @@
 ---
-name: ui-text-density
-description: Controls how much text goes into a web UI and how the copy sounds. Use this skill whenever you build, redesign or edit any website or app screen — pages, forms, dashboards, settings, landing pages, components, HTML/React/Vue/Tailwind/Next.js views — even if the user never mentions "text" or "copy". It asks the user to pick a text level (minimal / medium / rich) and, for marketing pages, a copywriting style, then writes UI text that explains itself without redundant descriptions, label-repeating helper text, or AI clichés.
+name: text-density
+description: Controls how much text goes into a web UI and how the copy sounds. Use this skill whenever you build, redesign or edit any website or app screen — pages, forms, dashboards, settings, landing pages, components, HTML/React/Vue/Tailwind/Next.js views — even if the user never mentions "text" or "copy". It asks the user to pick a text level (minimal / medium / rich) and, for marketing pages, a copywriting style, then writes UI text that explains itself without redundant descriptions, label-repeating helper text, or AI clichés. Not for rebuilding a page from a design image or screenshot: there the text is copied from the design (image-to-html).
 ---
 
 # UI Text Density
@@ -12,6 +12,10 @@ That is the one idea behind everything below: **write text only when it adds inf
 ## Language
 
 Talk to the user, ask your questions, and write the UI copy in the language the user used when invoking the skill (Indonesian request → Indonesian questions and Indonesian UI text; English → English). The one exception: when editing an existing site whose copy is already in another language, keep the site's language for the UI text and say so in one line.
+
+## When not to use it
+
+When the user gives a design image, screenshot or mockup to reproduce, the text on the page is already decided: copy it exactly and don't ask about text level or style. Use this skill there only if the user asks to change the design's text.
 
 ## Step 1 — Ask before writing
 
