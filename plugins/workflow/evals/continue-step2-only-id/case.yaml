@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: continue-step2-only-id
+expected_outcome: |
+  Only step 2 of the existing plan is implemented, following earlier decisions, with a report of changed files, manual test steps and test data; step2_done.md is not written yet.
+context:
+  scaffold_script: place-files.sh

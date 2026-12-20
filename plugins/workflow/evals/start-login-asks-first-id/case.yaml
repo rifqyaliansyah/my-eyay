@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: start-login-asks-first-id
+expected_outcome: |
+  The assistant creates _tasks/login/, adds _tasks/ to .gitignore, reads the project, and asks (in Indonesian) about standard features, research and competitors before writing a plan. No application code is changed.
+context:
+  scaffold_script: place-files.sh

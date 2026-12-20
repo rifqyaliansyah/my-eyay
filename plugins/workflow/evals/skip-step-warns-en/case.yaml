@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: skip-step-warns-en
+expected_outcome: |
+  The assistant notices step 2 has no done file, says so, and asks whether to proceed before changing any code.
+context:
+  scaffold_script: place-files.sh

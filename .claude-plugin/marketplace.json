@@ -1,0 +1,19 @@
+{
+  "name": "my-eyay",
+  "description": "Skills for building web apps with Claude Code: cleaner UI text and a staged, session-by-session way of working",
+  "owner": {
+    "name": "Your Name"
+  },
+  "plugins": [
+    {
+      "name": "ui-text-density",
+      "source": "./plugins/ui-text-density",
+      "description": "Pick a text level (minimal / medium / rich) and copywriting style when building web UI; removes redundant helper text and AI clichés"
+    },
+    {
+      "name": "workflow",
+      "source": "./plugins/workflow",
+      "description": "Build features in tested stages across sessions, tracked in a temporary _tasks/<feature>/ folder with a plan and stepN_done.md files"
+    }
+  ]
+}

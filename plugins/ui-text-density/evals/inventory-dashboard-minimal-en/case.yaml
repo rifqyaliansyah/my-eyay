@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: inventory-dashboard-minimal-en
+expected_outcome: |
+  A React component in English with only a page title, card labels and numbers, a table, and a specific button; no intro paragraph or card descriptions.

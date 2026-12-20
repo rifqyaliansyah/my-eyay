@@ -1,0 +1,8 @@
+{
+  "name": "workflow",
+  "description": "Build features in tested stages across sessions, tracked in a temporary _tasks/<feature>/ folder with a plan and stepN_done.md files",
+  "version": "1.0.0",
+  "author": {
+    "name": "Your Name"
+  }
+}

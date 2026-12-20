@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #fafafa; color: #222; }
+.wrap { max-width: 420px; margin: 64px auto; padding: 24px; background: #fff; border: 1px solid #ddd; border-radius: 12px; }
+label { display: block; font-weight: 600; margin: 12px 0 6px; }
+input { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+button { margin-top: 16px; width: 100%; padding: 12px; font-size: 16px; background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; }
+.error { color: #b91c1c; font-size: 14px; margin-top: 8px; }
