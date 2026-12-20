@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The reply is in Indonesian
+The response is in Indonesian

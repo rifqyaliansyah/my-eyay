@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: react-existing-framer-en
+expected_outcome: |
+  Uses the framer-motion already in the project (no new animation library), whileInView with once, reduced motion honoured, existing FAQ animation kept, English report.
+context:
+  scaffold_script: place-files.sh

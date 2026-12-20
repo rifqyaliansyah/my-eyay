@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: add-motion-medium-id
-expected_outcome: |
-  A medium-level GSAP animation plan is proposed (or applied) for the existing page: heading by word, staggered fade-up on cards, smoother FAQ; content stays visible without JS; reduced motion respected; report in Indonesian.
-context:
-  scaffold_script: place-files.sh

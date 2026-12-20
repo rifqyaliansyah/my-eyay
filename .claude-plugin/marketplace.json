@@ -8,7 +8,7 @@
     {
       "name": "web-ui",
       "source": "./plugins/web-ui",
-      "description": "Web UI skills: pick a text level and copy style when building UI, and rebuild pages from design images as responsive HTML + Tailwind"
+      "description": "Web UI skills: text density and copy style, rebuilding pages from design images as responsive HTML + Tailwind, and adding animation (plain CSS by default, Motion or GSAP when needed)"
     },
     {
       "name": "workflow",

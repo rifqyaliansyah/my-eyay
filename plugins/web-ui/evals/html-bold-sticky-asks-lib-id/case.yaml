@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: html-bold-sticky-asks-lib-id
+expected_outcome: |
+  A bold plan that handles the sticky FAQ effect; any library (e.g. GSAP) is proposed with its size and a CSS alternative, and nothing is built before the user agrees; Indonesian.
+context:
+  scaffold_script: place-files.sh

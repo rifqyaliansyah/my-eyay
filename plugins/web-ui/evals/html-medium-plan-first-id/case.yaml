@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: html-medium-plan-first-id
+expected_outcome: |
+  A medium-level plan per section using plain CSS, shown for approval before any file is changed; no library proposed unless an effect needs one; Indonesian.
+context:
+  scaffold_script: place-files.sh

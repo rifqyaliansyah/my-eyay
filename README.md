@@ -5,7 +5,8 @@ Claude Code plugins for building web apps.
 | Plugin | Skill | What it does | How to use |
 |---|---|---|---|
 | `web-ui` | `text-density` | Asks for a text level (minimal / medium / rich) and, on marketing pages, a copywriting style before writing UI; removes label-repeating helper text and AI clichés | Runs on its own when you build or change UI · `/web-ui:text-density` |
-| `web-ui` | `image-to-html` | Rebuilds a page from design images as responsive HTML + Tailwind (CDN) + vanilla JS using measured values; anything it can't reproduce faithfully becomes a replaceable placeholder; optional GSAP animation and careful mode | Attach an image and ask to build it · `/web-ui:image-to-html` |
+| `web-ui` | `image-to-html` | Rebuilds a page from design images as responsive HTML + Tailwind (CDN) + vanilla JS using measured values; anything it can't reproduce faithfully becomes a replaceable placeholder; optional careful mode | Attach an image and ask to build it · `/web-ui:image-to-html` |
+| `web-ui` | `motion` | Adds animation to any page or app (HTML, React, Next.js, Vue): plain CSS by default, Motion or GSAP only when an effect needs it and you agree | Say "tambahin animasi" · `/web-ui:motion` |
 | `workflow` | `feature-steps` | Builds a feature in tested stages across sessions, tracked in a temporary `_tasks/<feature>/` folder | `/workflow:feature-steps <feature>` to start; later just say "kerjakan tahap 2 login" |
 
 Every skill answers in the language you use when you call it.
@@ -43,16 +44,9 @@ Output: `index.html` (Tailwind Play CDN) + `script.js` + `assets/`.
 - Always responsive. If you only send a desktop image, it designs the mobile version itself. It also reads several images at once: desktop + mobile + interaction states, or several pages with a shared header and footer.
 - Interactive parts work: mobile menu, tabs, accordions, sliders, toggles, modals.
 - Before reporting, it checks a list of typical AI tells: line-height, button heights, thin borders, shadows, text shades, alignment and mobile overflow.
-- The report lists its guesses (with 2 alternative fonts when unsure), the asset files to add, and missing content. It ends with "Mau ditambah animasi? Halus / Sedang / Heboh / Tidak usah".
+- The report lists its guesses (with 2 alternative fonts when unsure), the asset files to add, and missing content.
 
 **Careful mode (mode teliti)**: say "mode teliti" or "pixel perfect banget". It renders the page, puts it side by side with the design, flags the areas that differ, and fixes them over 1–2 rounds. It needs Playwright the first time (`pip install playwright && python -m playwright install chromium`) and takes a few minutes longer.
-
-**Animation (GSAP)**: pick a level after the page is built, or say "tambahin animasi". It shows a plan per section first and builds it after your OK.
-- **Halus**: fade-up on scroll.
-- **Sedang**: adds a word-by-word heading reveal and hover and accordion polish.
-- **Heboh**: adds a pinned section, parallax or count-up.
-- Heavy effects such as smooth scroll, 3D or SVG morphing are only used when you ask for them.
-- Reduced-motion users see no movement, and content stays visible if JS fails.
 
 **For the best results, send:**
 - a sharp screenshot or Figma export, not a phone photo, and tell it the design width (for example 1440px)
@@ -61,6 +55,28 @@ Output: `index.html` (Tailwind Play CDN) + `script.js` + `assets/`.
 - font names and color codes, if you know them
 
 The Tailwind Play CDN is meant for development. Switch to a Tailwind build before going live.
+
+### motion
+
+Works on any page or app: plain HTML, React, Next.js or Vue. Say "tambahin animasi", "kasih efek pas di-scroll" or similar.
+
+1. **Level** (asked if you don't say):
+   - **Halus**: fade-up on scroll, hover feedback.
+   - **Sedang**: adds a hero entrance and a word-by-word heading, plus smoother accordions and menus.
+   - **Heboh**: adds one or two signature effects, such as parallax, a sticky section that steps through content, a progress bar or count-up.
+2. **Plan**: what moves in each section. Claude waits for your OK unless you said "langsung aja".
+3. **Engine**: **plain CSS by default**, with no library. If an effect really needs a library, the plan asks first and names the size and a CSS alternative:
+   - **Motion** (a few kB): springs, and enter/exit animations in React or Vue.
+   - **GSAP** (~27 kB): long scroll timelines and pinning.
+
+   If the project already has an animation library (Framer Motion, GSAP), it uses that one and never adds a second.
+
+Rules at every level:
+- only a few deliberate movements
+- only transform and opacity on scroll
+- content stays visible if animation can't run
+- no movement for people with "reduce motion" turned on
+- one speed setting to change
 
 ## workflow: feature-steps
 
@@ -92,7 +108,8 @@ plugins/
 │   ├── .claude-plugin/plugin.json
 │   ├── skills/
 │   │   ├── text-density/{SKILL.md, references/examples.md}
-│   │   └── image-to-html/{SKILL.md, scripts/measure.py, scripts/compare.py, references/motion.md}
+│   │   ├── image-to-html/{SKILL.md, scripts/measure.py, scripts/compare.py}
+│   │   └── motion/{SKILL.md, references/css.md, references/motion-lib.md, references/gsap.md}
 │   └── evals/
 └── workflow/
     ├── .claude-plugin/plugin.json

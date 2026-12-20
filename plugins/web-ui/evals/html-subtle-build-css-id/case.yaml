@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: html-subtle-build-css-id
+expected_outcome: |
+  Subtle reveal-on-scroll and hover polish in plain CSS (plus at most a tiny observer script), no library, guarded by prefers-reduced-motion, nothing hidden without animation support; Indonesian report.
+context:
+  scaffold_script: place-files.sh

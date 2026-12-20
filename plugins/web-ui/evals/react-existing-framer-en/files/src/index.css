@@ -1,0 +1,9 @@
+body { margin: 0; font-family: system-ui, sans-serif; color: #2b1a12; }
+section { max-width: 1080px; margin: 0 auto; padding: 64px 24px; }
+.hero h1 { font-size: 56px; line-height: 1.05; margin: 0; }
+.btn { display: inline-block; margin-top: 24px; padding: 14px 24px; border-radius: 10px; background: #f2a541; color: #2b1a12; font-weight: 700; text-decoration: none; }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.card { border: 1px solid #eadbc8; border-radius: 16px; padding: 24px; }
+.faq button { all: unset; cursor: pointer; display: block; width: 100%; padding: 18px 0; font-weight: 600; border-bottom: 1px solid #eadbc8; }
+footer { text-align: center; padding: 32px; color: #8a7360; }
+@media (max-width: 700px) { .features { grid-template-columns: 1fr; } .hero h1 { font-size: 40px; } }

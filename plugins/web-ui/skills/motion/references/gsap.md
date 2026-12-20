@@ -1,32 +1,10 @@
-# Adding motion with GSAP
+# GSAP
 
-Read this when the user picks an animation level after the page is built, or asks to add animation to a page.
+The most complete engine: long scroll-scrubbed timelines, pinning (ScrollTrigger), robust text splitting (SplitText). Free, including all plugins, for commercial use (Webflow's "no charge" license since April 2025). Heavier than the alternatives (core ~27 kB), so use it only when the user asked for it, the project already has it, or they approved it in the plan.
 
-GSAP, including ScrollTrigger and SplitText, is free for commercial use (Webflow's "no charge" license since April 2025).
+## GSAP-specific rules
 
-## Flow
-
-1. **Level.** If the user hasn't said, offer: Halus/Subtle, Sedang/Medium, Heboh/Bold, or none (in their language, one line each, as in the table below).
-2. **Plan.** List what will move, section by section, in a few bullets, and wait for "ok" or changes. Do this even when the user already named the level: the user asked for this check so they can drop or change an effect before it's built. Skip it only when they described exactly what should move, or said to just do it. If they described specific animations or sent a reference video, the plan follows that instead of the level presets.
-3. **Build** in `script.js` (and the script tags in `index.html`).
-4. **Report** what moves where, and how to change speed (the `DURATION` / `EASE` constants at the top of the motion code).
-
-A reference video: if the user sends a screen recording, extract frames (`ffmpeg -i ref.mp4 -vf fps=6 frames/%03d.png`), look at the sequence to see what moves, in which order and direction, and ask about timing only if it can't be seen.
-
-## Levels
-
-| Level | What moves |
-|---|---|
-| Subtle | Sections and cards fade up a little (y 24px, opacity 0→1) as they enter the viewport, staggered within a group. Nothing else. |
-| Medium | Subtle, plus: hero heading reveals by word (SplitText), hero buttons/image follow; hover lift or scale on cards and buttons; smooth open/close for accordions and menus. |
-| Bold | Medium, plus at most two of: one pinned section with scroll-scrubbed steps, gentle parallax on large images, number count-up on stats, a marquee/logo strip. Pick what suits the design; don't use all. |
-
-Heavy effects — smooth scrolling (ScrollSmoother or Lenis), 3D/WebGL, SVG morphing, cursor followers, page-transition loaders — only when the user asks for them by name or description.
-
-## Rules
-
-- **Less is better.** Animate entrances once (`once: true`), not on every scroll back. Don't animate every element; leave body text, nav and footer still. Total entrance per group under ~0.8s.
-- **Only `transform` and `opacity`** (x, y, scale, rotate, autoAlpha), so it stays smooth on phones. Never animate width, height, top, left, margin or box-shadow on scroll.
+- Animate x, y, scale, rotate, autoAlpha only on scroll.
 - **Content must be visible without JavaScript.** Never hide things in CSS or HTML (`opacity-0`, `invisible`) waiting for JS. Set start states only inside GSAP (`gsap.from` / `fromTo`), so if a script fails to load, the page simply shows everything.
 - **Respect reduced motion.** Wrap everything in `gsap.matchMedia()` so users with "reduce motion" on get no movement.
 - **Don't fight the page's own JS.** Accordions/menus keep working without GSAP; GSAP only makes the open/close smoother.
@@ -79,3 +57,55 @@ if (window.gsap) {
 ```
 
 Mark elements in the HTML with `data-reveal`, `data-reveal-item` and `data-split` rather than relying on class names, so motion stays separate from styling.
+
+## React / Next.js
+
+```bash
+npm i gsap @gsap/react
+```
+
+```jsx
+"use client";               // Next.js App Router
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+export function Features({ children }) {
+  const scope = useRef(null);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from("[data-reveal-item]", {
+        y: 24, autoAlpha: 0, duration: 0.7, ease: "power2.out", stagger: 0.08, clearProps: "all",
+        scrollTrigger: { trigger: scope.current, start: "top 85%", once: true },
+      });
+    });
+  }, { scope });            // selectors stay inside this component; cleanup is automatic
+  return <section ref={scope}>{children}</section>;
+}
+```
+
+## Vue / Nuxt
+
+```js
+import { onMounted, onUnmounted, ref } from "vue";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
+
+const root = ref(null);
+let ctx;
+onMounted(() => {
+  ctx = gsap.context(() => {
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from("[data-reveal-item]", { y: 24, autoAlpha: 0, stagger: 0.08, clearProps: "all",
+        scrollTrigger: { trigger: root.value, start: "top 85%", once: true } });
+    });
+  }, root.value);
+});
+onUnmounted(() => ctx?.revert());
+```
+
+In Nuxt, run GSAP code only on the client (`onMounted` already does).

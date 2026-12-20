@@ -1,6 +1,6 @@
 ---
 name: image-to-html
-description: Rebuild a web page or UI from one or more images (screenshot, mockup, Figma export, desktop + mobile, interaction states, several pages) as responsive HTML + Tailwind CSS (CDN) + vanilla JS, as close to the image as possible, with optional GSAP animation afterwards. Use this whenever the user shares or points to a design image and wants it turned into code — "bikinin seperti gambar ini", "convert this screenshot to HTML", "slice desain ini", "recreate this landing page", "make it pixel perfect" — even if they don't say Tailwind or HTML. Also use it when they ask to add animation/motion/GSAP to a page built this way.
+description: Rebuild a web page or UI from one or more images (screenshot, mockup, Figma export, desktop + mobile, interaction states, several pages) as responsive HTML + Tailwind CSS (CDN) + vanilla JS, as close to the image as possible. Use this whenever the user shares or points to a design image and wants it turned into code — "bikinin seperti gambar ini", "convert this screenshot to HTML", "slice desain ini", "recreate this landing page", "make it pixel perfect" — even if they don't say Tailwind or HTML.
 ---
 
 # Image to HTML
@@ -20,7 +20,7 @@ Write your report and notes in the language the user used. Text that appears in 
 
 ```
 index.html     ← markup + Tailwind via CDN + a small <style type="text/tailwindcss"> theme block
-script.js      ← all interactivity (and animation, if added)
+script.js      ← all interactivity
 assets/        ← where the user drops real images; placeholders point here
 ```
 
@@ -52,7 +52,7 @@ Start each HTML file from this head:
 </head>
 ```
 
-Load Lucide for icons only if the design has icons: `<script src="https://unpkg.com/lucide@<version>"></script>` with a pinned version (check the current one if you can; otherwise `@latest` and tell the user to pin it), `<i data-lucide="menu"></i>` in markup, `lucide.createIcons()` in `script.js`.
+Load Lucide for icons only if the design has icons: `<script src="https://unpkg.com/lucide@<version>"></script>` with a pinned version (check the current one if you can; otherwise `@latest` and tell the user to pin it), `<i data-lucide="menu"></i>` in markup, `window.lucide?.createIcons()` in `script.js` (guarded, so a CDN that fails to load can't stop the menu and other interactions from working).
 
 ## Workflow
 
@@ -141,7 +141,7 @@ The user checks by eye, so before reporting, go section by section against the i
 - spacing between sections matches the measured bands
 - nothing overflows or gets cut off at 360px; long words and numbers wrap or fit
 
-Don't install browsers, render screenshots or compare pixels in this normal mode — the user checks by eye and prefers the speed. Careful mode (below) is the exception.
+Don't add animation; that's a separate job the user asks for when they want it. Don't install browsers, render screenshots or compare pixels in this normal mode — the user checks by eye and prefers the speed. Careful mode (below) is the exception.
 
 ### 8. Report
 Short, in the user's language:
@@ -167,13 +167,9 @@ Buka index.html di browser.
 - Menu mobile, FAQ accordion, slider testimoni
 
 Catatan: Tailwind CDN untuk pengembangan; ganti ke build Tailwind sebelum live.
-
-Mau ditambah animasi? Halus / Sedang / Heboh / Tidak usah
 ```
 
 Fonts: when you're not sure of the font, give your pick plus 2 alternatives from Google Fonts. If the image is plainly a system font (DejaVu Sans, Arial, Segoe UI, SF Pro), use it in a normal fallback stack instead of loading Google Fonts.
-
-The animation question at the end is always one line. Skip it if the user already said they want or don't want animation.
 
 ## Careful mode (mode teliti)
 
@@ -185,7 +181,3 @@ python scripts/compare.py index.html design.png --width 1440 [--scale 2] --out c
 ```
 
 It renders the page at the design width, writes `side-by-side.png` and `diff.png`, and lists which horizontal bands differ most. Look at the flagged bands (crop them with `measure.py crop` on both images), fix what's actually off, and run it again. Two rounds is usually enough. Placeholders and text antialiasing always differ a little; judge by eye, not by the percentage. If the CDN can't load where you run it, the render will be unstyled — say so instead of "fixing" a false difference.
-
-## Animation
-
-When the user picks a level, or asks to add animation/motion/GSAP, read `references/motion.md` and follow it.
