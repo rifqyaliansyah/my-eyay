@@ -95,6 +95,8 @@ _tasks/                  # temporary, added to .gitignore
 
 If you ask for a step whose earlier step has no done file, Claude warns you and asks before going on.
 
+For a risky feature (sign-in, permissions, saved data, scores, payments, anything timed), Claude first asks you for two lines of "when ... it should ...", adds the cases you missed, and shows in each report which ones passed, failed or were not run. Before a release it lists how to go back, who gets it first and what to watch.
+
 ## Using these skills in other AI tools
 
 The skill folders (`plugins/*/skills/<skill>/`) follow the open Agent Skills format (SKILL.md). Copy a whole skill folder into the other tool's skills directory, for example `.agents/skills/`, `.github/skills/` or `~/.codex/skills/`, depending on the tool. The plugin files (`.claude-plugin/…`) and `/plugin:skill` commands only work in Claude Code.
